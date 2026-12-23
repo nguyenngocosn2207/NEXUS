@@ -1,0 +1,24 @@
+# .NET / Visual Studio
+NexusServiceMarketing_BE/bin/
+NexusServiceMarketing_BE/obj/
+NexusServiceMarketing_BE/.vs/
+**/.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# React / Vite
+NexusServiceMarketing_FE/node_modules/
+NexusServiceMarketing_FE/dist/
+**/.env
+**/.env.local
+
+# Flutter
+NexusServiceMarketing_App/.dart_tool/
+NexusServiceMarketing_App/build/
+NexusServiceMarketing_App/.idea/
+**/local.properties
+
+# OS
+.DS_Store
+Thumbs.db
