@@ -2,14 +2,18 @@
 NexusServiceMarketing_BE/bin/
 NexusServiceMarketing_BE/obj/
 NexusServiceMarketing_BE/.vs/
+NexusServiceMarketing_BE/appsettings.Development.json
+NexusServiceMarketing_BE/appsettings.Local.json
 **/.vs/
 *.user
 *.suo
+*.slnx
 *.sln.docstates
 
 # React / Vite
 NexusServiceMarketing_FE/node_modules/
 NexusServiceMarketing_FE/dist/
+NexusServiceMarketing_FE/package-lock.json
 **/.env
 **/.env.local
 

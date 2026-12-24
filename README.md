@@ -46,9 +46,9 @@ cd NEXUS
 ### Bước 1: Bật SQL Server & Kiểm tra kết nối Database
 1. Nhấn `Win + R` → gõ `services.msc` → Enter.
 2. Tìm service **SQL Server (SQLEXPRESS)** → đảm bảo trạng thái là **Running** *(nếu chưa chạy thì chuột phải chọn **Start**)*.
-3. Kiểm tra chuỗi kết nối trong file `NexusServiceMarketing_BE/appsettings.json`:
-   - Nếu máy bạn cài **SQL Express** (mặc định): giữ nguyên `Server=.\SQLEXPRESS;Database=NexusServiceMarketingDB;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true`.
-   - Nếu máy bạn dùng **Default Instance (`MSSQLSERVER`)**: đổi `Server=.\SQLEXPRESS` thành `Server=.`.
+3. Kiểm tra chuỗi kết nối Database:
+   - Nếu máy bạn cài **SQL Express** (mặc định `.\SQLEXPRESS`): không cần sửa gì, hệ thống dùng sẵn cấu hình trong `NexusServiceMarketing_BE/appsettings.json`.
+   - Nếu máy bạn dùng **Default Instance (`MSSQLSERVER` / `Server=.`)** hoặc tài khoản SQL riêng: **KHÔNG sửa trực tiếp `appsettings.json`**. Hãy copy file `NexusServiceMarketing_BE/appsettings.Development.json.example` thành **`NexusServiceMarketing_BE/appsettings.Development.json`** rồi sửa chuỗi kết nối trong file mới đó *(file này đã nằm trong `.gitignore` nên không gây conflict khi push Git)*.
 4. **Không cần tạo tay Database:** Khi chạy Backend lần đầu, `DbInitializer.cs` sẽ **tự động tạo database `NexusServiceMarketingDB`, đủ 16 bảng và nạp sẵn toàn bộ dữ liệu mẫu + 18 gói cước + 6 tài khoản demo**.
 
 #### Cách xem dữ liệu trong Database (SSMS)
@@ -136,7 +136,9 @@ Toàn bộ tài khoản mẫu đều có **mật khẩu chung: `123456`**. Mỗi
 
 ---
 
-## 6. Quy trình làm việc nhóm trên Git
+## 6. Quy trình làm việc nhóm trên Git (4 thành viên)
+
+> Xem bảng phân công file chi tiết cho 4 thành viên để tránh conflict tại **[TEAM_WORKFLOW.md](./TEAM_WORKFLOW.md)**.
 
 Để tránh ghi đè code của nhau, mỗi thành viên làm theo quy trình sau:
 
@@ -148,7 +150,14 @@ git pull origin main
 # 2. Tạo nhánh riêng cho phần việc của mình
 git checkout -b feat/ten-thanh-vien-chuc-nang
 
-# 3. Sau khi code & test chạy ổn, lưu và đẩy nhánh lên GitHub
+# 3. Trước khi push, kéo main mới nhất về nhánh mình và chạy build kiểm tra không lỗi
+git fetch origin
+git merge origin/main
+dotnet build NexusServiceMarketing_BE/NexusServiceMarketing_BE.csproj
+cd NexusServiceMarketing_FE && npm run build && cd ..
+
+# 4. Kiểm tra git status (không commit nhầm appsettings.json), lưu và đẩy nhánh lên GitHub
+git status
 git add .
 git commit -m "Mo ta ngan gon nhung gi da lam"
 git push -u origin feat/ten-thanh-vien-chuc-nang
@@ -163,5 +172,5 @@ Sau đó lên GitHub bấm **Compare & pull request** để trưởng nhóm duy�
 | :--- | :--- |
 | **`Failed to bind to address http://127.0.0.1:5000: address already in use`** hoặc **`MSB3027: The file is locked by NexusServiceMarketing_BE`** | Bạn đang chạy **2 bản Backend cùng lúc** (vừa mở bằng Terminal vừa bấm F5 trong Visual Studio). Hãy bấm `Ctrl + C` tắt bản ở Terminal (hoặc bấm **■ Stop** trong Visual Studio) rồi chạy lại 1 nơi duy nhất. |
 | **`Không thể kết nối Backend API (http://localhost:5000)`** trên Web | Backend chưa chạy hoặc đang bị tạm dừng ở màn hình debug. Hãy kiểm tra Backend đã bật và mở được `http://localhost:5000/swagger` chưa. |
-| **`Không thể kết nối SQL Server lúc khởi động`** | Service SQL Server chưa bật (vào `services.msc` bật `SQL Server (SQLEXPRESS)`), hoặc tên instance trên máy bạn là `.` thay vì `.\SQLEXPRESS` (sửa lại trong `NexusServiceMarketing_BE/appsettings.json`). |
+| **`Không thể kết nối SQL Server lúc khởi động`** | Service SQL Server chưa bật (vào `services.msc` bật `SQL Server (SQLEXPRESS)`), hoặc tên instance trên máy bạn là `.` thay vì `.\SQLEXPRESS` — hãy copy `NexusServiceMarketing_BE/appsettings.Development.json.example` thành `appsettings.Development.json` và đổi `Server=.` tại đó (không sửa `appsettings.json`). |
 | **Thanh cảnh báo vàng `packages with vulnerabilities` trong Visual Studio** | Chỉ là cảnh báo bảo mật của gói NuGet phụ thuộc cũ, **không ảnh hưởng đến việc build hay chạy bài**, có thể bỏ qua. |

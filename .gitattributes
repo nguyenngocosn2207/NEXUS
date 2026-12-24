@@ -1,0 +1,16 @@
+# Chuẩn hóa ký tự xuống dòng giữa Windows và macOS để tránh conflict giả
+* text=auto
+
+# Script Windows luôn giữ CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# File nhị phân
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.bak binary

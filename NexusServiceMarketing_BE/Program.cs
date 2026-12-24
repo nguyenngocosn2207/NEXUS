@@ -8,6 +8,9 @@ using NexusServiceMarketing_BE.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Cho phép cấu hình riêng từng máy qua appsettings.Local.json (đã ignore khỏi Git)
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
+
 // 1. Configure SQL Server DbContext (Entity Framework Core)
 builder.Services.AddDbContext<NexusDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -86,7 +89,7 @@ using (var scope = app.Services.CreateScope())
     catch (Exception ex)
     {
         Console.WriteLine($"[Nexus API WARNING] Không thể kết nối SQL Server lúc khởi động: {ex.Message}");
-        Console.WriteLine("[Nexus API HINT] Hãy bật service SQL Server (MSSQL$SQLEXPRESS hoặc MSSQLSERVER) và kiểm tra ConnectionStrings trong appsettings.json.");
+        Console.WriteLine("[Nexus API HINT] Hãy bật service SQL Server (MSSQL$SQLEXPRESS hoặc MSSQLSERVER) và cấu hình ConnectionStrings trong appsettings.Development.json (copy từ appsettings.Development.json.example, không sửa appsettings.json).");
     }
 }
 
