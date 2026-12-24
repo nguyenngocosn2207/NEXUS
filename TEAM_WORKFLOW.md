@@ -2,6 +2,17 @@
 
 Tài liệu này giúp cả 4 thành viên làm việc song song trên cùng kho GitHub **hạn chế tối đa merge conflict và lỗi khi gộp code**.
 
+> **LƯU Ý QUAN TRỌNG — NHÁNH `main` ĐÃ ĐƯỢC KHÓA (PROTECTED):**
+> - **Cấm đẩy code trực tiếp lên `main`** (`git push origin main` sẽ bị GitHub tự động từ chối để tránh ghi đè hỏng bài cả nhóm).
+> - Mọi thành viên **bắt buộc** làm trên nhánh riêng (`feat/tvX-...`), đẩy nhánh riêng lên GitHub rồi tạo **Pull Request (PR)** để Leader duyệt (**Approve & Merge**).
+> - Nếu lỡ code nhầm ngay trên nhánh `main` ở máy mình, chạy ngay lệnh sau để chuyển phần code vừa sửa sang nhánh riêng mà **không mất bài**:
+>   ```powershell
+>   git checkout -b feat/tvX-ten-chuc-nang
+>   git add .
+>   git commit -m "feat: mo ta ngan gon"
+>   git push -u origin feat/tvX-ten-chuc-nang
+>   ```
+
 ---
 
 ## 1. Bảng phân quyền sở hữu file (File Ownership)

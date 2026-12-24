@@ -138,7 +138,7 @@ Toàn bộ tài khoản mẫu đều có **mật khẩu chung: `123456`**. Mỗi
 
 ## 6. Quy trình làm việc nhóm trên Git (4 thành viên)
 
-> Xem bảng phân công file chi tiết cho 4 thành viên để tránh conflict tại **[TEAM_WORKFLOW.md](./TEAM_WORKFLOW.md)**.
+> **Lưu ý quan trọng:** Nhánh `main` đã được **khóa bảo vệ** — không ai có thể `git push` trực tiếp lên `main`. Mọi thay đổi đều phải làm trên nhánh riêng rồi mở **Pull Request** để trưởng nhóm duyệt & gộp. Xem bảng phân công file và hướng dẫn cứu code nếu lỡ sửa nhầm trên `main` tại **[TEAM_WORKFLOW.md](./TEAM_WORKFLOW.md)**.
 
 Để tránh ghi đè code của nhau, mỗi thành viên làm theo quy trình sau:
 
